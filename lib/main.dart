@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:hive_flutter/hive_flutter.dart';
 import 'services/local_db_service.dart';
 import 'services/notification_service.dart';
 import 'providers/app_providers.dart';
 import 'features/onboarding/onboarding_screen.dart';
 import 'features/dashboard/dashboard_screen.dart';
 
+final navigatorKey = GlobalKey<NavigatorState>();
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   
-  // Initialize Services
   final dbService = LocalDbService();
   await dbService.init();
   
@@ -35,16 +35,23 @@ class MainApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(userProvider);
 
+    if (user != null && user.isOnboarded) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        ref.read(usageTrackerProvider).startMonitoring();
+      });
+    }
+
     return MaterialApp(
-      title: 'De-Addict & Fitness',
+      title: 'MindLock',
+      navigatorKey: navigatorKey,
       theme: ThemeData(
         useMaterial3: true,
-        colorSchemeSeed: Colors.green,
+        colorSchemeSeed: Colors.indigo,
         brightness: Brightness.light,
       ),
       darkTheme: ThemeData(
         useMaterial3: true,
-        colorSchemeSeed: Colors.green,
+        colorSchemeSeed: Colors.indigo,
         brightness: Brightness.dark,
       ),
       themeMode: ThemeMode.system,

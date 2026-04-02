@@ -24,7 +24,7 @@ class AddictionScreen extends ConsumerWidget {
             ],
           ),
         ),
-        body: TabBarView(
+        body: const TabBarView(
           children: [
             AddictionDetailView(type: AddictionType.smoking),
             AddictionDetailView(type: AddictionType.alcohol),
@@ -56,7 +56,7 @@ class AddictionDetailView extends ConsumerWidget {
         const SizedBox(height: 24),
         Text('Recent Logs', style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: 8),
-        ...logs.map((log) => _buildLogItem(context, log)).toList(),
+        ...logs.map((log) => _buildLogItem(context, log)),
       ],
     );
   }

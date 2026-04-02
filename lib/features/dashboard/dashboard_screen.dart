@@ -6,6 +6,9 @@ import '../addiction/addiction_screen.dart';
 import '../fitness/fitness_screen.dart';
 import '../mental_health/mental_health_screen.dart';
 import '../ai_coach/ai_coach_screen.dart';
+import '../../widgets/control_score_gauge.dart';
+import 'analytics_screen.dart';
+import '../goals/goals_screen.dart';
 
 class DashboardScreen extends ConsumerStatefulWidget {
   const DashboardScreen({super.key});
@@ -54,23 +57,42 @@ class HomeTab extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Hello, ${user?.name ?? "User"}!'),
+        title: Text('MindLock: ${user?.name ?? "User"}'),
         actions: [
           IconButton(
-            icon: const Icon(Icons.person),
-            onPressed: () {}, // Profile logic
-          )
+            icon: const Icon(Icons.insights),
+            onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const AnalyticsScreen())),
+          ),
+          IconButton(
+            icon: const Icon(Icons.emoji_events),
+            onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const GoalsScreen())),
+          ),
         ],
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          _buildControlScore(context),
+          const SizedBox(height: 16),
           _buildStreakCard(context, addictionNotifier),
           const SizedBox(height: 16),
           _buildQuickActions(context),
-          const SizedBox(height: 16),
-          _buildHealthSummary(context),
         ],
+      ),
+    );
+  }
+
+  Widget _buildControlScore(BuildContext context) {
+    return const Card(
+      child: Padding(
+        padding: EdgeInsets.all(24.0),
+        child: Column(
+          children: [
+            ControlScoreGauge(score: 85), // Logic to be linked to sqlite
+            SizedBox(height: 16),
+            Text('You are doing great today!', style: TextStyle(fontWeight: FontWeight.bold)),
+          ],
+        ),
       ),
     );
   }
@@ -86,7 +108,7 @@ class HomeTab extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Your Progress', style: Theme.of(context).textTheme.titleLarge),
+            Text('Streaks', style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 12),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -105,7 +127,7 @@ class HomeTab extends ConsumerWidget {
     return Column(
       children: [
         Text('$days', style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: color)),
-        Text('Days $label Free', style: Theme.of(context).textTheme.bodySmall),
+        Text(label, style: Theme.of(context).textTheme.bodySmall),
       ],
     );
   }
@@ -114,19 +136,19 @@ class HomeTab extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Quick Actions', style: Theme.of(context).textTheme.titleMedium),
+        Text('Daily Actions', style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 8),
         Row(
           children: [
             Expanded(
               child: _actionButton(context, 'Log Craving', Icons.warning_amber, Colors.red, () {
-                // Navigate to AI Coach with craving context or show dialog
+                 // Open AI coach or dialog
               }),
             ),
             const SizedBox(width: 8),
             Expanded(
               child: _actionButton(context, 'Log Workout', Icons.add, Colors.green, () {
-                // Navigate to Fitness
+                // Navigate to fitness
               }),
             ),
           ],
@@ -139,20 +161,8 @@ class HomeTab extends ConsumerWidget {
     return ElevatedButton.icon(
       onPressed: onTap,
       icon: Icon(icon, color: Colors.white),
-      label: Text(label, style: const TextStyle(color: Colors.white)),
+      label: Text(label, style: const TextStyle(color: Colors.white, fontSize: 12)),
       style: ElevatedButton.styleFrom(backgroundColor: color, padding: const EdgeInsets.symmetric(vertical: 12)),
-    );
-  }
-
-  Widget _buildHealthSummary(BuildContext context) {
-    return Card(
-      child: ListTile(
-        leading: const CircleAvatar(child: Icon(Icons.monitor_weight)),
-        title: const Text('Weekly Fitness Insight'),
-        subtitle: const Text('You burned 1,200 calories this week. Keep it up!'),
-        trailing: const Icon(Icons.chevron_right),
-        onTap: () {},
-      ),
     );
   }
 }

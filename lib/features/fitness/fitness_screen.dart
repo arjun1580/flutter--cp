@@ -36,7 +36,7 @@ class FitnessScreen extends ConsumerWidget {
           if (workouts.isEmpty)
             const Center(child: Padding(padding: EdgeInsets.all(32), child: Text('No workouts logged yet.')))
           else
-            ...workouts.map((w) => _buildWorkoutItem(context, w)).toList(),
+            ...workouts.map((w) => _buildWorkoutItem(context, w)),
         ],
       ),
     );

@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/constants/constants.dart';
-import '../../providers/app_providers.dart';
-import '../../models/addiction_model.dart';
 import 'dart:math';
 
 class AICoachScreen extends ConsumerStatefulWidget {
